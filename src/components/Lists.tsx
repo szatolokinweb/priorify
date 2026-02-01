@@ -6,8 +6,14 @@ interface Props {
   onChange: (lists: List[]) => void;
 }
 
-export const Lists: React.FC<Props> = () => (
-  <div>
-    <NewListForm onCreate={console.log} />
-  </div>
-);
+export const Lists: React.FC<Props> = ({ lists, onChange }) => {
+  const handleListCreate = (list: List) => {
+    onChange([...lists, list]);
+  };
+
+  return (
+    <div>
+      <NewListForm onCreate={handleListCreate} />
+    </div>
+  );
+};
