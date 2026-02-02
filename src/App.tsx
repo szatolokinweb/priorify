@@ -8,6 +8,7 @@ import { addRelation } from "./utils/addRelation";
 import { garbageRelations } from "./utils/garbageRelations";
 import { Graph } from "./utils/Graph";
 import { sortList } from "./utils/sortList";
+import "./App.css";
 
 function App() {
   const graph = useRef<Graph<Item>>(
@@ -45,12 +46,19 @@ function App() {
     setRelations((prevRelations) => addRelation(relation, prevRelations));
   };
 
+  const handleClearRelationsClick = () => {
+    setRelations([]);
+  };
+
   return (
-    <div>
+    <div className="App">
       <CreateItemForm onCreate={handleItemCreate} />
       <List list={preparedList} onItemDelete={handleItemDelete} />
       {list.length > 1 ? (
         <ComporatorMachine list={list} onCreate={handleRelationCreate} />
+      ) : null}
+      {relations.length > 0 ? (
+        <button onClick={handleClearRelationsClick}>Clear relations</button>
       ) : null}
     </div>
   );
