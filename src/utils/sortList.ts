@@ -16,7 +16,11 @@ export const sortList = (
     id: `${relation.item1Id}:${relation.item2Id}`,
     vertex1Id: relation.item1Id,
     vertex2Id: relation.item2Id,
-    value: relation.value === "<" ? -1 : 1,
+    value: {
+      "<": -1,
+      "=": 0,
+      ">": 1,
+    }[relation.value],
   }));
 
   console.log(graph.weights);

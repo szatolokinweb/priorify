@@ -25,6 +25,14 @@ export const Comporator: React.FC<Props> = (props) => {
     });
   };
 
+  const handleEqualClick = () => {
+    props.onCompare({
+      item1Id: props.item1.id,
+      item2Id: props.item2.id,
+      value: "=",
+    });
+  };
+
   const handleSkipClick = () => {
     props.onSkip();
   };
@@ -34,6 +42,7 @@ export const Comporator: React.FC<Props> = (props) => {
       <div>{props.item1.name}</div>
       <button onClick={handleLessClick}>&lt;</button>
       <button onClick={handleMoreClick}>&gt;</button>
+      <button onClick={handleEqualClick}>=</button>
       <button onClick={handleSkipClick}>Skip</button>
       <div>{props.item2.name}</div>
     </div>
