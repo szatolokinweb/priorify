@@ -55,7 +55,11 @@ function App() {
       <CreateItemForm onCreate={handleItemCreate} />
       <List list={preparedList} onItemDelete={handleItemDelete} />
       {list.length > 1 ? (
-        <ComporatorMachine list={list} onCreate={handleRelationCreate} />
+        <ComporatorMachine
+          list={list}
+          relations={relations}
+          onCreate={handleRelationCreate}
+        />
       ) : null}
       {relations.length > 0 ? (
         <button onClick={handleClearRelationsClick}>Clear relations</button>
