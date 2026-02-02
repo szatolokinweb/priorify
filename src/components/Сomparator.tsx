@@ -31,11 +31,11 @@ export const Comporator: React.FC<Props> = (props) => {
 
   return (
     <div>
-      <span>{props.item1.name}</span>
+      <div>{props.item1.name}</div>
       <button onClick={handleLessClick}>&lt;</button>
       <button onClick={handleMoreClick}>&gt;</button>
       <button onClick={handleSkipClick}>Skip</button>
-      <span>{props.item2.name}</span>
+      <div>{props.item2.name}</div>
     </div>
   );
 };
